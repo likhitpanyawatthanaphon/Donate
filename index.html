@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>DONATE | ร่วมแบ่งปันสิ่งดี ๆ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #102b46;
+  --blue: #17649a;
+  --gold: #e6b95f;
+  --paper: #f5f8fb;
+  --ink: #1d2b39;
+  --muted: #6e7d8b;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Prompt", sans-serif;
+}
+
+.topbar {
+  height: 7px;
+  background: linear-gradient(90deg,#d7a744,#f5df9d,#17649a);
+}
+
+header {
+  background:
+    radial-gradient(circle at 85% 10%,#2b6c98 0,transparent 28%),
+    linear-gradient(135deg,#0b2037,#174c73);
+  color: white;
+  padding: 25px 20px 85px;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand span { color: var(--gold); }
+
+.navtag {
+  font-size: 12px;
+  border: 1px solid #ffffff55;
+  padding: 8px 15px;
+  border-radius: 30px;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 65px;
+}
+
+.eyebrow {
+  color: #f4d68d;
+  border: 1px solid #e6c77866;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+h1 {
+  font-family: "Kanit";
+  font-size: clamp(38px,7vw,64px);
+  line-height: 1.2;
+  margin: 25px 0 12px;
+}
+
+.hero p {
+  color: #d5e3ee;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  margin: 15px 5px;
+  font-weight: 500;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg,#f6dc9b,#d6a84e);
+  color: #172c40;
+}
+
+.btn-outline {
+  border: 1px solid #ffffff70;
+  color: white;
+}
+
+main {
+  max-width: 1100px;
+  margin: -40px auto 0;
+  padding: 0 20px;
+}
+
+.intro {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 35px #17324b12;
+  margin-bottom: 40px;
+}
+
+.intro-icon {
+  font-size: 30px;
+}
+
+.intro h2 {
+  font-family: "Kanit";
+  margin: 0;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-head h2 {
+  font-family: "Kanit";
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.pay-card {
+  background: white;
+  border: 1px solid #e8eef3;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 8px 26px #18365009;
+  transition: .25s;
+}
+
+.pay-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px #18365016;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pay-card h3 {
+  font-family: "Kanit";
+  margin: 0;
+  font-size: 20px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.method {
+  background: #eef4f8;
+  color: #547086;
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.qr-frame {
+  background: white;
+  border: 1px solid #edf0f3;
+  border-radius: 15px;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  cursor: zoom-in;
+}
+
+.qr-frame img {
+  width: 100%;
+  max-width: 330px;
+  max-height: 390px;
+  object-fit: contain;
+}
+
+.qr-hint {
+  text-align: center;
+  color: #8a98a4;
+  font-size: 12px;
+}
+
+.wide { grid-column: 1 / -1; }
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #edf1f4;
+  margin-top: 17px;
+  padding-top: 15px;
+}
+
+.details small {
+  display: block;
+  color: #91a0ac;
+}
+
+.copy {
+  background: #edf5fa;
+  color: #15557f;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-family: "Prompt";
+  cursor: pointer;
+}
+
+.notice {
+  margin-top: 30px;
+  background: #fff9eb;
+  border: 1px solid #f2e3bd;
+  border-radius: 16px;
+  padding: 18px;
+  color: #735b2c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.thanks {
+  margin-top: 55px;
+  text-align: center;
+  background: linear-gradient(135deg,#102b46,#1b5b84);
+  border-radius: 24px;
+  padding: 45px 20px;
+  color: white;
+}
+
+.thanks h2 {
+  font-family: "Kanit";
+  font-size: 30px;
+}
+
+.thanks p {
+  color: #d1e0eb;
+  line-height: 1.9;
+}
+
+footer {
+  text-align: center;
+  color: #8b99a5;
+  font-size: 12px;
+  padding: 30px 15px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #071522ee;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal.show { display: flex; }
+
+.modal img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  background: white;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  main { padding: 0 14px; }
+  .pay-card { padding: 17px; }
+  .hero { padding-top: 48px; }
+  .hero p { font-size: 14px; }
+  .section-head h2 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar"></div>
+
+<header>
+  <nav>
+    <div class="brand">♥ DONATE<span>.</span></div>
+    <div class="navtag">GIVE • SHARE • CARE</div>
+  </nav>
+
+  <div class="hero">
+    <span class="eyebrow">พื้นที่แห่งการแบ่งปัน</span>
+
+    <h1>
+      ร่วมแบ่งปันสิ่งดี ๆ<br>
+      เริ่มต้นได้ที่คุณ
+    </h1>
+
+    <p>
+      ทุกน้ำใจมีความหมาย<br>
+      ขอบคุณที่ร่วมเป็นส่วนหนึ่งของการส่งต่อความช่วยเหลือ
+    </p>
+
+    <a class="btn btn-gold" href="#donate">♥ ร่วมบริจาค</a>
+    <a class="btn btn-outline" href="#details">ดูรายละเอียด</a>
+  </div>
+</header>
+
+<main>
+
+<section class="intro" id="details">
+  <div class="intro-icon">🤝</div>
+  <div>
+    <h2>ขอบคุณสำหรับทุกการสนับสนุน</h2>
+    <p>เลือกช่องทางการชำระเงินด้านล่าง และตรวจสอบชื่อผู้รับก่อนโอน</p>
+  </div>
+</section>
+
+<section id="donate">
+
+<div class="section-head">
+  <div style="color:#b0802e;letter-spacing:2px;font-size:12px">
+    DONATION CHANNELS
+  </div>
+  <h2>เลือกช่องทางบริจาค</h2>
+  <p>สแกน QR Code ผ่านแอปธนาคารหรือแอปกระเป๋าเงินที่รองรับ</p>
+</div>
+
+<div class="grid">
+
+<!-- PROMPTPAY -->
+<article class="pay-card">
+  <div class="card-top">
+    <div>
+      <h3>พร้อมเพย์</h3>
+      <div class="sub">โอนเงินผ่านหมายเลขโทรศัพท์</div>
+    </div>
+    <span class="method">PROMPTPAY</span>
+  </div>
+
+  <div class="qr-frame" onclick="zoomImage('assets/promptpay-bank-qr.jpeg')">
+    <img src="assets/promptpay-bank-qr.jpeg" alt="QR พร้อมเพย์">
+  </div>
+
+  <p class="qr-hint">แตะ QR Code เพื่อขยายภาพ</p>
+
+  <div class="details">
+    <div>
+      <small>หมายเลขพร้อมเพย์</small>
+      <strong>099-164-6545</strong>
+    </div>
+    <button class="copy" onclick="copyText('0991646545',this)">
+      คัดลอกเบอร์
+    </button>
+  </div>
+</article>
+
+<!-- KRUNGTHAI -->
+<article class="pay-card">
+  <div class="card-top">
+    <div>
+      <h3>Krungthai</h3>
+      <div class="sub">Thai QR Payment / PromptPay</div>
+    </div>
+    <span class="method">ธนาคารกรุงไทย</span>
+  </div>
+
+  <div class="qr-frame" onclick="zoomImage('assets/krungthai-qr.jpeg')">
+    <img src="assets/krungthai-qr.jpeg" alt="QR กรุงไทย">
+  </div>
+
+  <p class="qr-hint">แตะ QR Code เพื่อขยายภาพ</p>
+</article>
+
+<!-- TRUEMONEY -->
+<article class="pay-card">
+  <div class="card-top">
+    <div>
+      <h3>TrueMoney Wallet</h3>
+      <div class="sub">บริจาคผ่านทรูมันนี่</div>
+    </div>
+    <span class="method">TRUEMONEY</span>
+  </div>
+
+  <div class="qr-frame" onclick="zoomImage('assets/truemoney-wallet-qr.jpeg')">
+    <img src="assets/truemoney-wallet-qr.jpeg" alt="QR TrueMoney">
+  </div>
+
+  <p class="qr-hint">แตะ QR Code เพื่อขยายภาพ</p>
+</article>
+
+<!-- TRUEMONEY PROMPTPAY -->
+<article class="pay-card">
+  <div class="card-top">
+    <div>
+      <h3>TrueMoney PromptPay</h3>
+      <div class="sub">สแกนเพื่อโอนผ่าน Thai QR</div>
+    </div>
+    <span class="method">TRUEMONEY</span>
+  </div>
+
+  <div class="qr-frame" onclick="zoomImage('assets/truemoney-promptpay-qr.jpeg')">
+    <img src="assets/truemoney-promptpay-qr.jpeg" alt="QR TrueMoney PromptPay">
+  </div>
+
+  <p class="qr-hint">แตะ QR Code เพื่อขยายภาพ</p>
+</article>
+
+<!-- THAI QR -->
+<article class="pay-card wide">
+  <div class="card-top">
+    <div>
+      <h3>Thai QR Payment</h3>
+      <div class="sub">รองรับแอปธนาคารที่รองรับ</div>
+    </div>
+    <span class="method">THAI QR</span>
+  </div>
+
+  <div class="qr-frame" onclick="zoomImage('assets/thai-qr-payment.jpeg')">
+    <img src="assets/thai-qr-payment.jpeg" alt="QR Thai Payment">
+  </div>
+
+  <p class="qr-hint">แตะ QR Code เพื่อขยายภาพ</p>
+</article>
+
+</div>
+
+<div class="notice">
+  <strong>ข้อควรทราบ:</strong>
+  ก่อนกดยืนยันการโอน กรุณาตรวจสอบชื่อผู้รับและข้อมูลที่แสดงในแอปธนาคารทุกครั้ง
+  เว็บไซต์นี้แสดง QR Code ตามภาพที่ได้รับ
+  และไม่ได้ประมวลผลหรือยืนยันยอดบริจาคโดยอัตโนมัติ
+</div>
+
+</section>
+
+<section class="thanks">
+  <div style="font-size:35px">♡</div>
+  <h2>ขอบคุณจากใจ</h2>
+  <p>
+    ขอขอบคุณทุกความเมตตาและการสนับสนุนของคุณ<br>
+    ไม่ว่าจะมากหรือน้อย ทุกการแบ่งปันล้วนมีคุณค่า
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> DONATE. • ส่งต่อความสุขด้วยการแบ่งปัน
+</footer>
+
+<div class="modal" id="imageModal" onclick="closeModal()">
+  <button class="close" onclick="closeModal()">×</button>
+  <img id="modalImage" src="" alt="QR Code ขนาดใหญ่"
+       onclick="event.stopPropagation()">
+</div>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+function zoomImage(src) {
+  document.getElementById("modalImage").src = src;
+  document.getElementById("imageModal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("imageModal").classList.remove("show");
+}
+
+async function copyText(value, button) {
+  try {
+    await navigator.clipboard.writeText(value);
+    button.textContent = "คัดลอกแล้ว ✓";
+  } catch(error) {
+    const input = document.createElement("textarea");
+    input.value = value;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    button.textContent = "คัดลอกแล้ว ✓";
+  }
+
+  setTimeout(() => {
+    button.textContent = "คัดลอกเบอร์";
+  }, 1800);
+}
+
+document.addEventListener("keydown", function(event) {
+  if(event.key === "Escape") closeModal();
+});
+</script>
+
+</body>
+</html>
